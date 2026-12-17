@@ -18,6 +18,18 @@ const EPIC = {
   maps: 'https://www.google.com/maps/search/?api=1&query=Epic%20Steak%20369%20The%20Embarcadero%20San%20Francisco'
 };
 
+const BAR_START = '2026-12-23T16:00:00-08:00';
+const BAR_END = '2026-12-23T19:00:00-08:00';
+
+const BOURBON_BAR = {
+  name: 'Bourbon Lounge',
+  lines: ['The Westin St. Francis', '335 Powell Street', 'San Francisco, CA 94102'],
+  when: '4:00 p.m. onward',
+  note: 'Optional. In the hotel lobby.',
+  location: 'Bourbon Lounge, The Westin St. Francis, 335 Powell Street, San Francisco, CA 94102',
+  maps: 'https://www.google.com/maps/search/?api=1&query=Bourbon%20Lounge%20The%20Westin%20St.%20Francis%20335%20Powell%20Street%20San%20Francisco'
+};
+
 const MENU_PREVIEW = [
   {
     title: 'Cocktail hour',
@@ -40,7 +52,7 @@ const MENU_PREVIEW = [
     note: '',
     dishes: [
       ['6oz Grilled Filet Mignon', 'Creamed spinach, roasted sunchoke, bordelaise'],
-      ['Pacific Salmon', 'Butter beans, roasted mushrooms, spinach']
+      ['Charbroiled King Salmon', 'Tarragon beurre blanc, baby carrots, new potatoes']
     ]
   }
 ];
@@ -145,13 +157,16 @@ function renderInvitation(invitation, menu, session) {
         <li><time>11:30 a.m. to 12:15 p.m.</time><span>Group photos on the balcony and in front of City Hall</span></li>
         <li><time>1:00 to 2:00 p.m.</time><span>Cocktail hour and hors d'oeuvres at Epic Steak</span></li>
         <li><time>2:00 to 4:00 p.m.</time><span>Coursed lunch and cake cutting</span></li>
-        <li><time>4:00 p.m. onward</time><span>Nightcap at a holiday-themed bar. Optional.</span></li>
+        <li><time>4:00 p.m. onward</time><span>Nightcap at the Bourbon Lounge in The Westin St. Francis. Optional.</span></li>
       </ol>
     </section>
     <section class="menu-block reveal" id="menu-panel"></section>
     <section class="panel reveal">
       <h2>Afterward</h2>
-      <p>After the reception, join us for a nightcap at a holiday-themed bar. It's a festive tradition Monica and Nathaniel have shared since they started dating, and they want to continue it with you all. Details to be shared here closer to the day.</p>
+      <p>After the reception, join us for a nightcap at the Bourbon Lounge in The Westin St. Francis. Visiting a holiday-themed bar is a festive tradition Monica and Nathaniel have shared since they started dating, and they want to continue it with you all.</p>
+      <div class="venues venues-solo">
+        ${venue('Nightcap', BOURBON_BAR, calendarUrl('Nightcap with Monica and Nathaniel Villegas', BAR_START, BAR_END, BOURBON_BAR), 'solo')}
+      </div>
     </section>
     <section class="panel reveal dress">
       <h2>Dress code</h2>
@@ -162,6 +177,7 @@ function renderInvitation(invitation, menu, session) {
       <p>Rideshare is highly suggested.</p>
       <p>For San Francisco City Hall, the parking garage in front of the building is the best option.</p>
       <p>For Epic Steak, Hills Plaza parking garage is the closest option on the Embarcadero. There is no valet.</p>
+      <p>For The Westin St. Francis, valet and parking garages are available.</p>
     </section>
     ${art('mistletoe.png', 'mistletoe')}
     <section class="panel reveal" id="rsvp-panel"></section>
@@ -254,7 +270,10 @@ function renderMenu() {
       ${courses}
       <div class="menu-course">
         <h3>Dessert</h3>
-        <ul class="dishes"><li><strong>S'mores Cake</strong><span>Chocolate ganache and graham crust</span></li></ul>
+        <ul class="dishes">
+          <li><strong>Dessert board</strong><span>Petite cakes, tartlets, and confections</span></li>
+          <li><strong>Wedding cake</strong><span>Dark chocolate with raspberry mousse</span></li>
+        </ul>
       </div>
     </div>
     <img class="menu-art" src="assets/waiters-bottom.png" alt="" />`;
@@ -377,7 +396,7 @@ function showSuccess(payload, preview) {
 function calendarUrl(title, start, end, place) {
   const dates = `${stamp(start)}/${stamp(end)}`;
   const details = 'Private civil ceremony of Monica and Nathaniel Villegas';
-  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${dates}&location=${encodeURIComponent(place.name)}&details=${encodeURIComponent(details)}`;
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${dates}&location=${encodeURIComponent(place.location || place.name)}&details=${encodeURIComponent(details)}`;
 }
 
 function stamp(value) {
