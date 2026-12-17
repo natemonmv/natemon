@@ -179,6 +179,8 @@ label.attend { align-items: flex-start; white-space: normal; }
 
 .venues, .venue { text-align: center; }
 
+.venues-solo { margin-top: 1.3rem; }
+
 .venue-right {
   padding-top: 1.4rem;
   border-top: 1px solid var(--line);
