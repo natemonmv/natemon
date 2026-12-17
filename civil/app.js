@@ -25,7 +25,7 @@ const BOURBON_BAR = {
   name: 'Bourbon Lounge',
   lines: ['The Westin St. Francis', '335 Powell Street', 'San Francisco, CA 94102'],
   when: '4:00 p.m. onward',
-  note: 'Optional. In the hotel lobby.',
+  note: 'Optional. Across the hotel lobby.',
   location: 'Bourbon Lounge, The Westin St. Francis, 335 Powell Street, San Francisco, CA 94102',
   maps: 'https://www.google.com/maps/search/?api=1&query=Bourbon%20Lounge%20The%20Westin%20St.%20Francis%20335%20Powell%20Street%20San%20Francisco'
 };
