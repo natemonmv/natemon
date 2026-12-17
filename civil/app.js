@@ -177,7 +177,7 @@ function renderInvitation(invitation, menu, session) {
       <p>Rideshare is highly suggested.</p>
       <p>For San Francisco City Hall, the parking garage in front of the building is the best option.</p>
       <p>For Epic Steak, Hills Plaza parking garage is the closest option on the Embarcadero. There is no valet.</p>
-      <p>For The Westin St. Francis, valet and parking garages are available.</p>
+      <p>For The Westin St. Francis, valet and Union Square parking garages are available.</p>
     </section>
     ${art('mistletoe.png', 'mistletoe')}
     <section class="panel reveal" id="rsvp-panel"></section>
