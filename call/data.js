@@ -43,7 +43,7 @@ window.CALL = {
         {
           name: 'The Westin St. Francis',
           lines: ['335 Powell Street', 'San Francisco, CA 94102'],
-          note: 'Photo and video begin in the room and at the bar.',
+          note: 'Photo and video begin in the room and at the bar. The day ends at the Bourbon Lounge in the lobby.',
           maps: 'https://www.google.com/maps/search/?api=1&query=The%20Westin%20St.%20Francis%20335%20Powell%20Street%20San%20Francisco'
         },
         {
@@ -72,8 +72,8 @@ window.CALL = {
         { time: '1:00 p.m.', text: 'Cocktail hour begins', detail: 'Candid photos and videos on the terrace with family and friends.' },
         { time: '2:00 p.m.', text: 'Lunch begins', detail: 'Bay terrace, with candid photos.' },
         { time: '3:30 p.m.', text: 'Cake cutting', detail: '' },
-        { time: '4:15 p.m.', text: 'Travel to the holiday bar', detail: 'Location to be confirmed.' },
-        { time: '5:00 p.m.', text: 'Holiday bar', detail: 'Candid photos and videos.' }
+        { time: '4:00 p.m.', text: 'Travel to the Bourbon Lounge', detail: 'Westin St. Francis lobby.' },
+        { time: '4:30 p.m.', text: 'Bourbon Lounge', detail: 'Candid photos and videos.' }
       ]
     }
   ]
